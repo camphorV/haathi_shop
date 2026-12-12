@@ -74,7 +74,7 @@ The bootstrap seed populates 8 divisions (`Planes`, `Helicopters`, `Forklifts`, 
 
 ## Local Setup
 
-Requirements: Node.js 22+ (tested on Node 24.22.3) and npm.
+Requirements: Node.js 24 LTS (npm 11, matching the committed lockfiles).
 
 1. Configure environment files:
 
