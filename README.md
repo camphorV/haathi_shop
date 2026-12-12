@@ -20,17 +20,17 @@ A headless procurement storefront for heavy equipment, aircraft, lifting machine
 
 ```mermaid
 flowchart LR
-  Editor["Strapi Content Manager"] -->|Draft / Publish| CMS["Strapi 5 CMS (TypeScript, Port 1337)"]
-  CMS -->|REST + Zod Validation| Next["Next.js 16 App Router (Port 3000)"]
-  CMS -->|Lifecycle / Webhook| Reval["POST /api/revalidate"]
-  Reval -->|revalidateTag + revalidatePath| Next
-  Buyer["Browser"] -->|Search, Compare, Cart| Next
-  Buyer -->|Quote Form (RHF + Zod)| SA["Next.js Server Actions"]
-  SA -->|POST /api/enquiries (5/10m limit)| CMS
-  SA -->|POST /api/orders/checkout| CMS
-  CMS -->|Server-Computed 5% Capped Deposit| Stripe["Stripe Checkout (Test Mode)"]
-  Stripe -->|Raw-Body Signed Webhook| Webhook["POST /api/stripe/webhook"]
-  Webhook -->|Verify Signature -> Reserve Unit| CMS
+  Editor["Strapi Content Manager"] -->|"Draft or Publish"| CMS["Strapi 5 CMS (TypeScript, Port 1337)"]
+  CMS -->|"REST and Zod Validation"| Next["Next.js 16 App Router (Port 3000)"]
+  CMS -->|"Lifecycle Webhook"| Reval["POST /api/revalidate"]
+  Reval -->|"revalidateTag and revalidatePath"| Next
+  Buyer["Browser"] -->|"Search, Compare, Cart"| Next
+  Buyer -->|"Quote Form: RHF and Zod"| SA["Next.js Server Actions"]
+  SA -->|"POST enquiries: 5 per 10m limit"| CMS
+  SA -->|"POST orders checkout"| CMS
+  CMS -->|"5 Percent Capped Deposit"| Stripe["Stripe Checkout (Test Mode)"]
+  Stripe -->|"Raw-Body Signed Webhook"| Webhook["POST /api/stripe/webhook"]
+  Webhook -->|"Verify Signature and Reserve"| CMS
 ```
 
 ## Key Design Decisions
