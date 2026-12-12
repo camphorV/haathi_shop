@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_currency_rates",
+  "info": {
+    "displayName": "Currency Rate",
+    "icon": "priceTag"
+  },
+  "options": {},
+  "attributes": {
+    "code": {
+      "type": "enumeration",
+      "enum": ["USD", "INR", "EUR"],
+      "required": true
+    },
+    "symbol": {
+      "type": "string",
+      "required": true
+    },
+    "rateFromUsd": {
+      "type": "decimal",
+      "required": true
+    }
+  }
+}

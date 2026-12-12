@@ -1,0 +1,48 @@
+{
+  "kind": "collectionType",
+  "collectionName": "orders",
+  "info": {
+    "singularName": "order",
+    "pluralName": "orders",
+    "displayName": "Order"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "orderNumber": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "owner": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "customerEmail": {
+      "type": "email"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.order-item"
+    },
+    "depositUsd": {
+      "type": "integer",
+      "required": true
+    },
+    "totalListedUsd": {
+      "type": "integer",
+      "required": true
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": ["pending", "paid", "refund_due", "cancelled"],
+      "default": "pending"
+    },
+    "stripeSessionId": {
+      "type": "string"
+    }
+  }
+}

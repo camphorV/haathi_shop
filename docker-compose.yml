@@ -1,0 +1,72 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DATABASE_NAME:-haathishop}
+      POSTGRES_USER: ${DATABASE_USERNAME:-strapi}
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-strapi_dev_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DATABASE_USERNAME:-strapi} -d ${DATABASE_NAME:-haathishop}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  cms:
+    build:
+      context: ./cms
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: ${DATABASE_NAME:-haathishop}
+      DATABASE_USERNAME: ${DATABASE_USERNAME:-strapi}
+      DATABASE_PASSWORD: ${DATABASE_PASSWORD:-strapi_dev_password}
+      APP_KEYS: ${APP_KEYS:-dev_key_1,dev_key_2,dev_key_3,dev_key_4}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:-dev_api_token_salt}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:-dev_admin_jwt_secret}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:-dev_transfer_token_salt}
+      JWT_SECRET: ${JWT_SECRET:-dev_jwt_secret}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:-dev_encryption_key_32_chars_min__}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      SITE_URL: ${SITE_URL:-http://localhost:3000}
+      REVALIDATE_WEBHOOK_URL: http://web:3000/api/revalidate
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-haathishop-dev-revalidate-secret}
+    ports:
+      - "1337:1337"
+    volumes:
+      - strapi_uploads:/app/public/uploads
+
+  web:
+    build:
+      context: ./web
+      dockerfile: Dockerfile
+      args:
+        STRAPI_URL: http://cms:1337
+    restart: unless-stopped
+    depends_on:
+      - cms
+    environment:
+      STRAPI_URL: http://cms:1337
+      NEXT_PUBLIC_STRAPI_URL: http://localhost:1337
+      NEXT_PUBLIC_SITE_URL: ${SITE_URL:-http://localhost:3000}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-haathishop-dev-revalidate-secret}
+      DRAFT_SECRET: ${DRAFT_SECRET:-haathishop-dev-draft-secret}
+    ports:
+      - "3000:3000"
+
+volumes:
+  postgres_data:
+  strapi_uploads:

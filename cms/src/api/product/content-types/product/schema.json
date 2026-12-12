@@ -1,0 +1,116 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "Product"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "tagline": {
+      "type": "string"
+    },
+    "specSummary": {
+      "type": "text"
+    },
+    "description": {
+      "type": "text"
+    },
+    "priceUsd": {
+      "type": "integer",
+      "required": true
+    },
+    "priceType": {
+      "type": "enumeration",
+      "enum": ["fixed", "from", "onRequest"],
+      "default": "from"
+    },
+    "priceAsOf": {
+      "type": "date"
+    },
+    "priceNote": {
+      "type": "string"
+    },
+    "estimated": {
+      "type": "boolean",
+      "default": false
+    },
+    "condition": {
+      "type": "enumeration",
+      "enum": ["new", "used", "refurbished"],
+      "default": "new"
+    },
+    "year": {
+      "type": "integer"
+    },
+    "location": {
+      "type": "string"
+    },
+    "stock": {
+      "type": "integer",
+      "default": 1
+    },
+    "availability": {
+      "type": "enumeration",
+      "enum": ["available", "reserved", "sold"],
+      "default": "available"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "images": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["images"]
+    },
+    "imageCredit": {
+      "type": "string"
+    },
+    "specSheet": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["files"]
+    },
+    "specs": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.spec-row"
+    },
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::category.category",
+      "inversedBy": "products"
+    },
+    "manufacturer": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::manufacturer.manufacturer",
+      "inversedBy": "products"
+    },
+    "savedByUsers": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "plugin::users-permissions.user",
+      "inversedBy": "savedProducts"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_category_grids",
+  "info": {
+    "displayName": "Category Grid",
+    "icon": "grid"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "maxItems": {
+      "type": "integer",
+      "default": 8
+    }
+  }
+}

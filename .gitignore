@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.*
+
+# Next.js
+web/.next/
+web/out/
+web/build/
+web/playwright-report/
+web/test-results/
+web/next-env.d.ts
+*.tsbuildinfo
+
+# Strapi
+cms/.tmp/
+cms/.strapi/
+cms/.strapi-updater.json
+cms/dist/
+cms/build/
+cms/.cache/
+cms/public/uploads/*
+!cms/public/uploads/.gitkeep
+
+# Environment
+.env
+.env.local
+.env.*.local
+cms/.env
+web/.env
+web/.env.local
+!.env.example
+!cms/.env.example
+!cms/stripe.env.example
+!web/.env.example
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_blocks_product_carousels",
+  "info": {
+    "displayName": "Product Carousel",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "heading": {
+      "type": "string",
+      "required": true
+    },
+    "subheading": {
+      "type": "text"
+    },
+    "onlyFeatured": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

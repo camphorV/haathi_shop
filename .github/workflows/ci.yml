@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  cms:
+    name: Strapi CMS (typecheck, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: cms
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: cms/package-lock.json
+      - run: npm ci
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+      - run: npm run build
+        env:
+          APP_KEYS: ci1,ci2,ci3,ci4
+          API_TOKEN_SALT: ci_salt
+          ADMIN_JWT_SECRET: ci_admin_jwt
+          TRANSFER_TOKEN_SALT: ci_transfer
+          JWT_SECRET: ci_jwt
+          ENCRYPTION_KEY: ci_encryption_key_32_characters_0
+
+  web:
+    name: Next.js Web (lint, typecheck, test, build)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npx tsc --noEmit
+      - run: npx vitest run
+      - run: npm run build
+        env:
+          STRAPI_URL: http://127.0.0.1:1337
+          NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3000
+          REVALIDATE_SECRET: ci-revalidate-secret
+          DRAFT_SECRET: ci-draft-secret
